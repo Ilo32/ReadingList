@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sv" country="SE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <title>Book Library</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header
+      class="d-flex flex-row text-white p-3 w-100 shadow-sm text-center align-middle justify-content-center"
+      id="navbar"
+    >
+      <button>
+        <h1 class="m-0 fs-3">Book Library</h1>
+      </button>
+    </header>
+    <!-- Main Content -->
+    <main class="d-flex flex-column w-100 p-4 center">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <button id="open-add-btn" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#addBookModal">+ Add Book</button>
+        </div>
+      </div>
+
+      <section class="d-flex flex-column w-100 text-white mx-auto" id="main-section">
+        <div class="d-flex gap-2 mb-3 align-items-center">
+          <label class="m-0">Filter:</label>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="filter-favorites" />
+            <label class="form-check-label text-white" for="filter-favorites">Favorites only</label>
+          </div>
+
+          <label class="m-0">Sort:</label>
+          <select id="sort-select" class="form-select form-select-sm w-auto">
+            <option value="date-desc">Date added (new → old)</option>
+            <option value="date-asc">Date added (old → new)</option>
+            <option value="title-asc">Title A → Z</option>
+            <option value="title-desc">Title Z → A</option>
+          </select>
+        </div>
+
+        <div id="books-grid" class="g-4 d-grid"></div>
+      </section>
+    </main>
+
+    <!-- Add Book Modal -->
+    <div class="modal fade" id="addBookModal" tabindex="-1" aria-labelledby="addBookModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content bg-dark text-white">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addBookModalLabel">Add a new book</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="add-form" class="d-flex flex-column gap-2">
+              <label class="m-0">Title</label>
+              <input id="title" class="form-control" required />
+              <label class="m-0">Author</label>
+              <input id="author" class="form-control" required />
+              <div class="mt-2 text-end">
+                <button class="btn btn-primary" type="submit">Add Book</button>
+                <button type="button" class="btn btn-secondary ms-2" data-bs-dismiss="modal">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-100" id="footer">
+      <div class="text-center p-3 text-white">
+        <p class="m-0">© 2025 MovieMania | All rights reserved</p>
+      </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <script type="module" src="js/index.js"></script>
+    <script type="module" src="js/ui.js"></script>
+  </body>
+</html>
